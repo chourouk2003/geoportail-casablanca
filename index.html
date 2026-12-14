@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Géoportail de Casablanca</title>
+
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Géoportail de Casablanca</h1>
+    <p>Application Web SIG interactive</p>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Fonds de carte</h2>
+      <label><input type="radio" name="basemap" value="osm" checked> OpenStreetMap</label>
+      <label><input type="radio" name="basemap" value="satellite"> Satellite</label>
+
+      <hr>
+
+      <h2>Couches GeoServer</h2>
+      <div id="layers">
+        <label><input type="checkbox" data-layer="casablanca" checked> Casablanca</label>
+        <label><input type="checkbox" data-layer="chemins_fer" checked> Chemins de fer</label>
+        <label><input type="checkbox" data-layer="park" checked> Parcs</label>
+        <label><input type="checkbox" data-layer="restaurants" checked> Restaurants</label>
+        <label><input type="checkbox" data-layer="routes" checked> Routes</label>
+        <label><input type="checkbox" data-layer="z_indistrielles" checked> Zones industrielles</label>
+      </div>
+
+      <hr>
+
+      <h2>GeoJSON local</h2>
+      <label><input type="checkbox" id="parksToggle" checked> Parks GeoJSON</label>
+
+      <hr>
+
+      <h2>Outils SIG</h2>
+      <button id="drawPoint">Créer un point</button>
+      <button id="drawLine">Créer une ligne</button>
+      <button id="drawPolygon">Créer un polygone</button>
+      <button id="clearDrawings">Effacer les dessins</button>
+      <button id="resetMap">Réinitialiser la carte</button>
+
+      <hr>
+
+      <h2>Légende</h2>
+      <p>🟢 Parcs</p>
+      <p>🔵 Routes et chemins de fer</p>
+      <p>🟠 Zones industrielles</p>
+      <p>🔴 Restaurants</p>
+
+      <button id="exportPDF">Exporter PDF</button>
+    </aside>
+
+    <section id="map"></section>
+  </main>
+
+  <footer>
+    Géoportail de Casablanca – Web SIG
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="./script.js"></script>
+</body>
+</html>
